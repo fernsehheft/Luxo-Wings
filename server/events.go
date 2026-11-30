@@ -1,8 +1,8 @@
 package server
 
 import (
-	"github.com/pterodactyl/wings/events"
-	"github.com/pterodactyl/wings/system"
+	"github.com/fernsehheft/Luxo-Wings/events"
+	"github.com/fernsehheft/Luxo-Wings/system"
 )
 
 // Defines all the possible output events for a server.

@@ -18,9 +18,9 @@ import (
 	"github.com/docker/docker/api/types/mount"
 	"github.com/docker/docker/api/types/network"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/environment"
-	"github.com/pterodactyl/wings/system"
+	"github.com/fernsehheft/Luxo-Wings/config"
+	"github.com/fernsehheft/Luxo-Wings/environment"
+	"github.com/fernsehheft/Luxo-Wings/system"
 )
 
 var ErrNotAttached = errors.Sentinel("not attached to instance")
@@ -235,7 +235,7 @@ func (e *Environment) Create() error {
 	for key := range confLabels {
 		labels[key] = confLabels[key]
 	}
-	labels["Service"] = "Pterodactyl"
+	labels["Service"] = "Luxodactyl"
 	labels["ContainerType"] = "server_process"
 
 	conf := &container.Config{

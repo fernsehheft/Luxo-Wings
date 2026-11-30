@@ -17,12 +17,12 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 
-	"github.com/pterodactyl/wings/config"
-	wnet "github.com/pterodactyl/wings/internal/network"
-	"github.com/pterodactyl/wings/router/middleware"
-	"github.com/pterodactyl/wings/server"
-	"github.com/pterodactyl/wings/server/backup"
-	"github.com/pterodactyl/wings/server/filesystem"
+	"github.com/fernsehheft/Luxo-Wings/config"
+	wnet "github.com/fernsehheft/Luxo-Wings/internal/network"
+	"github.com/fernsehheft/Luxo-Wings/router/middleware"
+	"github.com/fernsehheft/Luxo-Wings/server"
+	"github.com/fernsehheft/Luxo-Wings/server/backup"
+	"github.com/fernsehheft/Luxo-Wings/server/filesystem"
 )
 
 type backupDownloadError string

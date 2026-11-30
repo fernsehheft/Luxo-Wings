@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/server"
+	"github.com/fernsehheft/Luxo-Wings/config"
+	"github.com/fernsehheft/Luxo-Wings/server"
 )
 
 func TestMain(m *testing.M) {

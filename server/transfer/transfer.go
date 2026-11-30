@@ -7,8 +7,8 @@ import (
 	"github.com/apex/log"
 	"github.com/mitchellh/colorstring"
 
-	"github.com/pterodactyl/wings/server"
-	"github.com/pterodactyl/wings/system"
+	"github.com/fernsehheft/Luxo-Wings/server"
+	"github.com/fernsehheft/Luxo-Wings/system"
 )
 
 // Status represents the current status of a transfer.

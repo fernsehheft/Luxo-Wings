@@ -17,7 +17,7 @@ import (
 	"github.com/AlecAivazis/survey/v2/terminal"
 	"github.com/spf13/cobra"
 
-	"github.com/pterodactyl/wings/config"
+	"github.com/fernsehheft/Luxo-Wings/config"
 )
 
 var configureArgs struct {

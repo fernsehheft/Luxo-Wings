@@ -12,12 +12,12 @@ import (
 	"github.com/gbrlsnchs/jwt/v3"
 	ws "github.com/gorilla/websocket"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/environment"
-	"github.com/pterodactyl/wings/remote"
-	"github.com/pterodactyl/wings/router/tokens"
-	"github.com/pterodactyl/wings/router/websocket"
-	"github.com/pterodactyl/wings/server"
+	"github.com/fernsehheft/Luxo-Wings/config"
+	"github.com/fernsehheft/Luxo-Wings/environment"
+	"github.com/fernsehheft/Luxo-Wings/remote"
+	"github.com/fernsehheft/Luxo-Wings/router/tokens"
+	"github.com/fernsehheft/Luxo-Wings/router/websocket"
+	"github.com/fernsehheft/Luxo-Wings/server"
 )
 
 const websocketTestServerUuid = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"

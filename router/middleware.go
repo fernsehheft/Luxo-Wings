@@ -3,8 +3,8 @@ package router
 import (
 	"github.com/gin-gonic/gin"
 
-	"github.com/pterodactyl/wings/router/middleware"
-	"github.com/pterodactyl/wings/server"
+	"github.com/fernsehheft/Luxo-Wings/router/middleware"
+	"github.com/fernsehheft/Luxo-Wings/server"
 )
 
 // ExtractServer returns the server instance from the gin context. If there is

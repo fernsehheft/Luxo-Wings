@@ -13,13 +13,13 @@ import (
 	"github.com/apex/log"
 	"github.com/gin-gonic/gin"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/environment"
-	"github.com/pterodactyl/wings/events"
-	"github.com/pterodactyl/wings/internal/models"
-	"github.com/pterodactyl/wings/remote"
-	wserver "github.com/pterodactyl/wings/server"
-	"github.com/pterodactyl/wings/server/filesystem"
+	"github.com/fernsehheft/Luxo-Wings/config"
+	"github.com/fernsehheft/Luxo-Wings/environment"
+	"github.com/fernsehheft/Luxo-Wings/events"
+	"github.com/fernsehheft/Luxo-Wings/internal/models"
+	"github.com/fernsehheft/Luxo-Wings/remote"
+	wserver "github.com/fernsehheft/Luxo-Wings/server"
+	"github.com/fernsehheft/Luxo-Wings/server/filesystem"
 )
 
 func init() {
@@ -79,6 +79,10 @@ func (c backupTestRemoteClient) SetTransferStatus(context.Context, string, bool)
 
 func (c backupTestRemoteClient) ValidateSftpCredentials(context.Context, remote.SftpAuthRequest) (remote.SftpAuthResponse, error) {
 	return remote.SftpAuthResponse{}, nil
+}
+
+func (c backupTestRemoteClient) ReportCrash(context.Context, string, remote.CrashReport) error {
+	return nil
 }
 
 func (c backupTestRemoteClient) SendActivityLogs(context.Context, []models.Activity) error {
