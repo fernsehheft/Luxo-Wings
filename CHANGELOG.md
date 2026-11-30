@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.0
+### Neu
+* Erste Version von Luxo Wings (Fork von Pterodactyl Wings).
+* `GET /api/system/utilization` und `GET /api/system/ips`.
+* Absturz-Meldung an das Luxodactyl-Panel.
+
+# Changelog
+
 ## v1.12.3
 ### Fixed
 * Support properly restricting configuration in egg templating
