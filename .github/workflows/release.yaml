@@ -3,12 +3,20 @@ on:
   push:
     tags:
       - "v*"
+  # Release per Knopf: GitHub → Actions → Release → "Run workflow" → Version eintragen (z. B. v1.0.0)
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version (z. B. v1.0.0)"
+        required: true
 jobs:
   release:
     name: Release
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+    env:
+      VERSION: ${{ inputs.version || github.ref_name }}
     steps:
       - name: Code checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -24,22 +32,24 @@ jobs:
         run: |
           for arch in amd64 arm64; do
             GOARCH=$arch go build -o dist/luxo-wings_linux_$arch -v -trimpath \
-              -ldflags="-s -w -X github.com/fernsehheft/Luxo-Wings/system.Version=${GITHUB_REF_NAME#v}" .
+              -ldflags="-s -w -X github.com/fernsehheft/Luxo-Wings/system.Version=${VERSION#v}" .
             chmod 755 dist/luxo-wings_linux_$arch
           done
 
       - name: write changelog
         run: |
-          sed -n "/^## ${{ github.ref_name }}/,/^## /{/^## /b;p}" CHANGELOG.md > ./RELEASE_CHANGELOG
-          [ -s ./RELEASE_CHANGELOG ] || echo "Luxo Wings ${{ github.ref_name }}" > ./RELEASE_CHANGELOG
+          sed -n "/^## ${VERSION}/,/^## /{/^## /b;p}" CHANGELOG.md > ./RELEASE_CHANGELOG
+          [ -s ./RELEASE_CHANGELOG ] || echo "Luxo Wings ${VERSION}" > ./RELEASE_CHANGELOG
 
       # Kein Entwurf: der Luxodactyl-Installer lädt immer das neueste Release herunter.
       - uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
+          tag_name: ${{ env.VERSION }}
+          target_commitish: ${{ github.sha }}
           draft: false
-          prerelease: ${{ contains(github.ref_name, 'rc') || contains(github.ref_name, 'beta') || contains(github.ref_name, 'alpha') }}
+          prerelease: ${{ contains(env.VERSION, 'rc') || contains(env.VERSION, 'beta') || contains(env.VERSION, 'alpha') }}
           body_path: ./RELEASE_CHANGELOG
           files: |
             dist/*
