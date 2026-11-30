@@ -3,6 +3,7 @@ package remote
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"strconv"
 	"sync"
 
@@ -225,6 +226,10 @@ type CrashReport struct {
 func (c *client) ReportCrash(ctx context.Context, uuid string, data CrashReport) error {
 	resp, err := c.Post(ctx, fmt.Sprintf("/servers/%s/crash", uuid), data)
 	if err != nil {
+		// Panel kennt den Endpunkt nicht (Pterodactyl/Pelican) → still ignorieren
+		if rerr := AsRequestError(err); rerr != nil && rerr.StatusCode() == http.StatusNotFound {
+			return nil
+		}
 		return errors.WithStackIf(err)
 	}
 	_ = resp.Body.Close()
