@@ -10,10 +10,10 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/parser"
-	"github.com/pterodactyl/wings/remote"
-	"github.com/pterodactyl/wings/server/filesystem"
+	"github.com/fernsehheft/Luxo-Wings/config"
+	"github.com/fernsehheft/Luxo-Wings/parser"
+	"github.com/fernsehheft/Luxo-Wings/remote"
+	"github.com/fernsehheft/Luxo-Wings/server/filesystem"
 )
 
 func newConfigParserServer(t *testing.T, diskLimit int64, raw string) (*Server, string) {

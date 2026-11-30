@@ -10,7 +10,7 @@ import (
 
 	"golang.org/x/sys/unix"
 
-	"github.com/pterodactyl/wings/internal/ufs"
+	"github.com/fernsehheft/Luxo-Wings/internal/ufs"
 )
 
 // File operations return an error for named pipes rather than opening them.

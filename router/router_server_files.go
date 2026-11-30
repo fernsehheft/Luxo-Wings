@@ -17,13 +17,13 @@ import (
 	"github.com/gin-gonic/gin"
 	"golang.org/x/sync/errgroup"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/internal/models"
-	"github.com/pterodactyl/wings/router/downloader"
-	"github.com/pterodactyl/wings/router/middleware"
-	"github.com/pterodactyl/wings/router/tokens"
-	"github.com/pterodactyl/wings/server"
-	"github.com/pterodactyl/wings/server/filesystem"
+	"github.com/fernsehheft/Luxo-Wings/config"
+	"github.com/fernsehheft/Luxo-Wings/internal/models"
+	"github.com/fernsehheft/Luxo-Wings/router/downloader"
+	"github.com/fernsehheft/Luxo-Wings/router/middleware"
+	"github.com/fernsehheft/Luxo-Wings/router/tokens"
+	"github.com/fernsehheft/Luxo-Wings/server"
+	"github.com/fernsehheft/Luxo-Wings/server/filesystem"
 )
 
 // getServerFileContents returns the contents of a file on the server.

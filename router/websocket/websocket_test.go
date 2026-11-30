@@ -17,11 +17,11 @@ import (
 	"github.com/gbrlsnchs/jwt/v3"
 	"github.com/gorilla/websocket"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/environment"
-	"github.com/pterodactyl/wings/remote"
-	"github.com/pterodactyl/wings/router/tokens"
-	"github.com/pterodactyl/wings/server"
+	"github.com/fernsehheft/Luxo-Wings/config"
+	"github.com/fernsehheft/Luxo-Wings/environment"
+	"github.com/fernsehheft/Luxo-Wings/remote"
+	"github.com/fernsehheft/Luxo-Wings/router/tokens"
+	"github.com/fernsehheft/Luxo-Wings/server"
 )
 
 const (

@@ -14,11 +14,11 @@ import (
 	"github.com/apex/log"
 	"github.com/gammazero/workerpool"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/environment"
-	"github.com/pterodactyl/wings/environment/docker"
-	"github.com/pterodactyl/wings/remote"
-	"github.com/pterodactyl/wings/server/filesystem"
+	"github.com/fernsehheft/Luxo-Wings/config"
+	"github.com/fernsehheft/Luxo-Wings/environment"
+	"github.com/fernsehheft/Luxo-Wings/environment/docker"
+	"github.com/fernsehheft/Luxo-Wings/remote"
+	"github.com/fernsehheft/Luxo-Wings/server/filesystem"
 )
 
 type Manager struct {

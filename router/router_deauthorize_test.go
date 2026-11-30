@@ -14,9 +14,9 @@ import (
 	ws "github.com/gorilla/websocket"
 	"github.com/stretchr/testify/require"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/router/tokens"
-	"github.com/pterodactyl/wings/router/websocket"
+	"github.com/fernsehheft/Luxo-Wings/config"
+	"github.com/fernsehheft/Luxo-Wings/router/tokens"
+	"github.com/fernsehheft/Luxo-Wings/router/websocket"
 )
 
 // authenticationMessageFor returns an authentication message carrying a token

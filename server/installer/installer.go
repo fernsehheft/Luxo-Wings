@@ -6,8 +6,8 @@ import (
 	"emperror.dev/errors"
 	"github.com/asaskevich/govalidator"
 
-	"github.com/pterodactyl/wings/remote"
-	"github.com/pterodactyl/wings/server"
+	"github.com/fernsehheft/Luxo-Wings/remote"
+	"github.com/fernsehheft/Luxo-Wings/server"
 )
 
 type Installer struct {

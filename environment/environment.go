@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/pterodactyl/wings/events"
+	"github.com/fernsehheft/Luxo-Wings/events"
 )
 
 const (

@@ -21,12 +21,12 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/environment"
-	"github.com/pterodactyl/wings/remote"
-	"github.com/pterodactyl/wings/router/tokens"
-	wserver "github.com/pterodactyl/wings/server"
-	"github.com/pterodactyl/wings/server/transfer"
+	"github.com/fernsehheft/Luxo-Wings/config"
+	"github.com/fernsehheft/Luxo-Wings/environment"
+	"github.com/fernsehheft/Luxo-Wings/remote"
+	"github.com/fernsehheft/Luxo-Wings/router/tokens"
+	wserver "github.com/fernsehheft/Luxo-Wings/server"
+	"github.com/fernsehheft/Luxo-Wings/server/transfer"
 )
 
 // transferTestUUID is a lowercase version 4 UUID, as the installer requires.

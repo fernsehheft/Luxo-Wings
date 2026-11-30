@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/pterodactyl/wings/internal/models"
+	"github.com/fernsehheft/Luxo-Wings/internal/models"
 
 	"emperror.dev/errors"
 	"github.com/apex/log"
@@ -210,4 +210,23 @@ func (c *client) getServersPaged(ctx context.Context, page, limit int) ([]RawSer
 		return nil, r.Meta, err
 	}
 	return r.Data, r.Meta, nil
+}
+
+// CrashReport meldet dem Luxodactyl-Panel einen Absturz (Luxo Wings).
+type CrashReport struct {
+	ExitCode  int  `json:"exit_code"`
+	OomKilled bool `json:"oom_killed"`
+	// Restarted = Wings startet den Server automatisch neu (sonst: zu häufige Abstürze)
+	Restarted bool `json:"restarted"`
+}
+
+// ReportCrash schickt POST /api/remote/servers/:uuid/crash. Ältere Panels ohne diesen
+// Endpunkt antworten mit 404 – das ist kein Fehler.
+func (c *client) ReportCrash(ctx context.Context, uuid string, data CrashReport) error {
+	resp, err := c.Post(ctx, fmt.Sprintf("/servers/%s/crash", uuid), data)
+	if err != nil {
+		return errors.WithStackIf(err)
+	}
+	_ = resp.Body.Close()
+	return nil
 }

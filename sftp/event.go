@@ -4,8 +4,8 @@ import (
 	"emperror.dev/errors"
 	"github.com/apex/log"
 
-	"github.com/pterodactyl/wings/internal/database"
-	"github.com/pterodactyl/wings/internal/models"
+	"github.com/fernsehheft/Luxo-Wings/internal/database"
+	"github.com/fernsehheft/Luxo-Wings/internal/models"
 )
 
 type eventHandler struct {

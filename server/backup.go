@@ -12,10 +12,10 @@ import (
 	"github.com/apex/log"
 	cerrdefs "github.com/containerd/errdefs"
 
-	"github.com/pterodactyl/wings/environment"
-	"github.com/pterodactyl/wings/remote"
-	"github.com/pterodactyl/wings/server/backup"
-	"github.com/pterodactyl/wings/server/filesystem"
+	"github.com/fernsehheft/Luxo-Wings/environment"
+	"github.com/fernsehheft/Luxo-Wings/remote"
+	"github.com/fernsehheft/Luxo-Wings/server/backup"
+	"github.com/fernsehheft/Luxo-Wings/server/filesystem"
 )
 
 // Notifies the panel of a backup's state and returns an error if one is encountered

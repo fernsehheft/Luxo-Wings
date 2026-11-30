@@ -1,4 +1,4 @@
-module github.com/pterodactyl/wings
+module github.com/fernsehheft/Luxo-Wings
 
 go 1.26.0
 

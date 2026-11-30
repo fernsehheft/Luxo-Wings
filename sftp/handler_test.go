@@ -9,7 +9,7 @@ import (
 	"github.com/apex/log"
 	pkgsftp "github.com/pkg/sftp"
 
-	"github.com/pterodactyl/wings/server"
+	"github.com/fernsehheft/Luxo-Wings/server"
 )
 
 type writeAtFunc func([]byte, int64) (int, error)

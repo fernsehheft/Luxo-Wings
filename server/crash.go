@@ -1,6 +1,7 @@
 package server
 
 import (
+	"context"
 	"fmt"
 	"strconv"
 	"sync"
@@ -8,8 +9,9 @@ import (
 
 	"emperror.dev/errors"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/environment"
+	"github.com/fernsehheft/Luxo-Wings/config"
+	"github.com/fernsehheft/Luxo-Wings/environment"
+	"github.com/fernsehheft/Luxo-Wings/remote"
 )
 
 type CrashHandler struct {
@@ -75,6 +77,18 @@ func (s *Server) handleServerCrash() error {
 
 	c := s.crasher.LastCrashTime()
 	timeout := config.Get().System.CrashDetection.Timeout
+	tooFrequent := timeout != 0 && !c.IsZero() && c.Add(time.Second*time.Duration(timeout)).After(time.Now())
+
+	// Luxo Wings: Absturz an das Panel melden (für Webhooks/Benachrichtigungen), im Hintergrund,
+	// damit ein langsames Panel den Neustart nicht aufhält.
+	go func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+		defer cancel()
+		report := remote.CrashReport{ExitCode: int(exitCode), OomKilled: oomKilled, Restarted: !tooFrequent}
+		if err := s.client.ReportCrash(ctx, s.ID(), report); err != nil {
+			s.Log().WithField("error", err).Warn("failed to report crash to panel")
+		}
+	}()
 
 	// If the last crash time was within the last `timeout` seconds we do not want to perform
 	// an automatic reboot of the process. Return an error that can be handled.

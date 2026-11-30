@@ -6,14 +6,14 @@ import (
 	"net/http"
 
 	"github.com/apex/log"
+	"github.com/fernsehheft/Luxo-Wings/router/tokens"
 	"github.com/gin-gonic/gin"
-	"github.com/pterodactyl/wings/router/tokens"
 
-	"github.com/pterodactyl/wings/config"
-	"github.com/pterodactyl/wings/router/middleware"
-	"github.com/pterodactyl/wings/server"
-	"github.com/pterodactyl/wings/server/installer"
-	"github.com/pterodactyl/wings/system"
+	"github.com/fernsehheft/Luxo-Wings/config"
+	"github.com/fernsehheft/Luxo-Wings/router/middleware"
+	"github.com/fernsehheft/Luxo-Wings/server"
+	"github.com/fernsehheft/Luxo-Wings/server/installer"
+	"github.com/fernsehheft/Luxo-Wings/system"
 )
 
 // Returns information about the system that wings is running on.

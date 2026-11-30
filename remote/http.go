@@ -12,13 +12,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/pterodactyl/wings/internal/models"
+	"github.com/fernsehheft/Luxo-Wings/internal/models"
 
 	"emperror.dev/errors"
 	"github.com/apex/log"
 	"github.com/cenkalti/backoff/v4"
 
-	"github.com/pterodactyl/wings/system"
+	"github.com/fernsehheft/Luxo-Wings/system"
 )
 
 type Client interface {
@@ -34,6 +34,7 @@ type Client interface {
 	SetTransferStatus(ctx context.Context, uuid string, successful bool) error
 	ValidateSftpCredentials(ctx context.Context, request SftpAuthRequest) (SftpAuthResponse, error)
 	SendActivityLogs(ctx context.Context, activity []models.Activity) error
+	ReportCrash(ctx context.Context, uuid string, data CrashReport) error
 	SetCredentials(id, token string)
 }
 
@@ -125,7 +126,7 @@ func (c *client) requestOnce(ctx context.Context, method, path string, body io.R
 	}
 
 	tokenId, token := c.credentials()
-	req.Header.Set("User-Agent", fmt.Sprintf("Pterodactyl Wings/v%s (id:%s)", system.Version, tokenId))
+	req.Header.Set("User-Agent", fmt.Sprintf("Luxo Wings/v%s (id:%s)", system.Version, tokenId))
 	req.Header.Set("Accept", "application/vnd.pterodactyl.v1+json")
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Authorization", fmt.Sprintf("Bearer %s.%s", tokenId, token))

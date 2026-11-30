@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/pterodactyl/wings/internal/progress"
-	"github.com/pterodactyl/wings/server/filesystem"
+	"github.com/fernsehheft/Luxo-Wings/internal/progress"
+	"github.com/fernsehheft/Luxo-Wings/server/filesystem"
 )
 
 // Archive returns an archive that can be used to stream the contents of the

@@ -3,7 +3,7 @@ package server
 import (
 	"sync"
 
-	"github.com/pterodactyl/wings/environment"
+	"github.com/fernsehheft/Luxo-Wings/environment"
 )
 
 type EggConfiguration struct {
