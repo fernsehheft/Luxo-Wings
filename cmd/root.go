@@ -32,6 +32,7 @@ import (
 	"github.com/fernsehheft/Luxo-Wings/environment"
 	"github.com/fernsehheft/Luxo-Wings/internal/cron"
 	"github.com/fernsehheft/Luxo-Wings/internal/database"
+	"github.com/fernsehheft/Luxo-Wings/internal/netwatch"
 	"github.com/fernsehheft/Luxo-Wings/internal/network"
 	"github.com/fernsehheft/Luxo-Wings/loggers/cli"
 	"github.com/fernsehheft/Luxo-Wings/remote"
@@ -156,6 +157,12 @@ func rootCmdRun(cmd *cobra.Command, _ []string) {
 		log.WithField("error", err).Fatal("failed to configure docker environment")
 		return
 	}
+
+	// Luxo Wings: gesperrte IPs (Netzwerk-Tracking im Panel) nach dem Start wieder setzen
+	if err := netwatch.LoadFirewall(config.Get().System.RootDirectory); err != nil {
+		log.WithField("error", err).Warn("failed to restore firewall blocks")
+	}
+	netwatch.StartExpiry()
 
 	if err := config.WriteToDisk(config.Get()); err != nil {
 		if !errors.Is(err, syscall.EROFS) {

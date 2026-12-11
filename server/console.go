@@ -2,7 +2,6 @@ package server
 
 import (
 	"fmt"
-	"sync"
 	"time"
 
 	"github.com/mitchellh/colorstring"
@@ -11,18 +10,12 @@ import (
 	"github.com/fernsehheft/Luxo-Wings/system"
 )
 
-// appName is a local cache variable to avoid having to make expensive copies of
-// the configuration every time we need to send output along to the websocket for
-// a server.
-var appName string
-var appNameSync sync.Once
-
 // PublishConsoleOutputFromDaemon sends output to the server console formatted
 // to appear correctly as being sent from Wings.
 func (s *Server) PublishConsoleOutputFromDaemon(data string) {
-	appNameSync.Do(func() {
-		appName = config.Get().AppName
-	})
+	// Luxo Wings: Name jedes Mal frisch lesen – das Panel kann ihn zur Laufzeit ändern
+	// (PUT /api/system/daemon-name). Die Meldungen sind selten, die Kopie der Konfiguration ist billig genug.
+	appName := config.Get().AppName
 	s.Events().Publish(
 		ConsoleOutputEvent,
 		colorstring.Color(fmt.Sprintf("[yellow][bold][%s Daemon]:[default] %s", appName, data)),

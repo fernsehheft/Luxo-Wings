@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.2
+### Neu
+* Netzwerk-Tracking: `GET /api/system/connections` listet offene Verbindungen (aus conntrack, sonst TCP in den
+  Containern) und ordnet sie den Servern zu (Container-IP bzw. Port der Allocation).
+* IP-Sperren: `GET/POST/DELETE /api/system/firewall` – eigene iptables-Kette `LUXO-BLOCK` (INPUT + DOCKER-USER),
+  optional mit Ablaufzeit, gespeichert in `<root_directory>/firewall.json` und beim Start neu gesetzt.
+* `PUT /api/system/daemon-name` – Name in Konsolen-Meldungen (`[<Name> Daemon]: …`) vom Panel aus ändern,
+  wirkt sofort und wird in der Konfiguration gespeichert.
+
 ## v1.0.1
 ### Sicherheit
 * Bibliotheken mit bekannten Lücken aktualisiert: brotli, klauspost/compress, gorilla/websocket.
