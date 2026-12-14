@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"time"
 
 	"emperror.dev/errors"
 	"github.com/apex/log"
@@ -82,6 +83,29 @@ func getServerListDirectory(c *gin.Context) {
 	} else {
 		c.JSON(http.StatusOK, stats)
 	}
+}
+
+// Searches the server's files recursively by name (case-insensitive).
+// Query: directory (start folder, default "/"), pattern (part of the name).
+// Returns at most 200 matches; "truncated" is true if there would be more.
+func getServerSearchFiles(c *gin.Context) {
+	s := ExtractServer(c)
+	pattern := c.Query("pattern")
+	if len(strings.TrimSpace(pattern)) < 2 {
+		c.AbortWithStatusJSON(http.StatusUnprocessableEntity, gin.H{
+			"error": "The search pattern must be at least 2 characters long.",
+		})
+		return
+	}
+	dir := c.DefaultQuery("directory", "/")
+	ctx, cancel := context.WithTimeout(c.Request.Context(), 15*time.Second)
+	defer cancel()
+	results, truncated, err := s.Filesystem().Search(ctx, dir, pattern, 200)
+	if err != nil {
+		middleware.CaptureAndAbort(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"results": results, "truncated": truncated})
 }
 
 type renameFile struct {

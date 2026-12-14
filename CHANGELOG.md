@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.3
+### Neu
+* Dateisuche: `GET /api/servers/:server/files/search?directory=/&pattern=…` durchsucht alle Unterordner nach
+  Datei-/Ordnernamen (Groß-/Kleinschreibung egal, Symlinks werden nicht verfolgt). Max. 200 Treffer,
+  200 000 geprüfte Einträge, 15 s – danach `truncated: true`.
+
 ## v1.0.2
 ### Neu
 * Netzwerk-Tracking: `GET /api/system/connections` listet offene Verbindungen (aus conntrack, sonst TCP in den
